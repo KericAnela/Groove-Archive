@@ -6,9 +6,10 @@ import { Spacing, FontSize, Radius } from '@/constants/theme';
 type MusicCardProps = {
     music: Music;
     style?: StyleProp<ViewStyle>;
+    onLongPress?: () => void;
 };
 
-export default function MusicCard({ music, style }: MusicCardProps) {
+export default function MusicCard({ music, style, onLongPress }: MusicCardProps) {
     const theme = useTheme();
 
     return (
@@ -20,6 +21,7 @@ export default function MusicCard({ music, style }: MusicCardProps) {
                 pressed && styles.pressed,
                 style,
             ]}
+            onLongPress={onLongPress}
         >
             <View style={styles.imageContainer}>
                 {music.image ? (

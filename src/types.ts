@@ -1,4 +1,4 @@
-export type Format = 'vinyl' | 'cassette' | 'CD';
+export type Format = 'Vinyl' | 'Cassette' | 'CD';
 
 export type Music = {
     title: string;
