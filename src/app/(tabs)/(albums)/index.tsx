@@ -1,14 +1,16 @@
 import { useState, useEffect } from 'react';
 import { Alert, View, Text, FlatList, ActivityIndicator, Pressable, ScrollView, StyleSheet, useWindowDimensions } from 'react-native';
-import { Stack, useRouter } from 'expo-router';
+import { Link, Stack, useRouter } from 'expo-router';
 import MusicCard from '@/components/MusicCard';
 import CollectionSummary from '@/components/SummaryRow';
 import EmptyState from '@/components/EmptyState';
 import { fetchMusic } from '@/data/api';
-import { Spacing } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
+import { FontSize, Spacing } from '@/constants/theme';
 
 export default function HomeScreen() {
     const router = useRouter();
+    const theme = useTheme();
 
     const { width } = useWindowDimensions();
     
@@ -84,7 +86,19 @@ export default function HomeScreen() {
 
     return (
         <View style={styles.screen}>
-            <Stack.Screen options={{ title: 'Groove Archive' }} />
+            <Stack.Screen
+                options={{
+                    title: 'Groove Archive',
+                    headerRight: () => (
+                        <Link
+                            href="/new-album"
+                            style={[styles.addLink, { color: theme.primary }]}
+                        >
+                            Add
+                        </Link>
+                    ),
+                }}
+            />
             
             {/* 1. LOADING STATE */}
             {status === 'loading' && (
@@ -178,6 +192,10 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
     screen: {
         flex: 1,
+    },
+    addLink: {
+        fontSize: FontSize.body,
+        fontWeight: '600',
     },
     centerContainer: {
         flex: 1,

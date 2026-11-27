@@ -3,6 +3,10 @@ import { Pressable, Text } from 'react-native';
 import { useHeaderOptions } from '@/hooks/use-header-options';
 import { useTheme } from '@/hooks/use-theme';
 
+export const unstable_settings = {
+  initialRouteName: 'index',
+};
+
 export default function AlbumsStackLayout() {
   const headerOptions = useHeaderOptions();
   const theme = useTheme();
