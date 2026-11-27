@@ -23,6 +23,8 @@ Groove Archive is a personal cataloging app for organization, rating, and tracki
 - [ ] Secure email and password login using Supabase; 
 - [ ] Strict input validation, keyboard handling, and global state management via Context or Zustand
 
+<!-- TODO: Task 5 on Lab 8 -->
+
 ## Screenshots
 
 ![Home in light mode](docs/home-light.png)

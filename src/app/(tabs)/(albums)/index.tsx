@@ -164,7 +164,7 @@ export default function HomeScreen() {
                             music={item}
                             style={{ width: cardWidth }}
                             onPress={() =>
-                            router.push({ pathname: '/album/[id]', params: { id: String(item.id) } })
+                            router.push({ pathname: '/[id]', params: { id: String(item.id) } })
                             }
                             onLongPress={() => handleDeleteItem(item)}
                         />
