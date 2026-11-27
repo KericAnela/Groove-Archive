@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Alert, View, Text, FlatList, ActivityIndicator, Pressable, ScrollView, StyleSheet, useWindowDimensions } from 'react-native';
-import { Stack } from 'expo-router';
+import { Stack, useRouter } from 'expo-router';
 import MusicCard from '@/components/MusicCard';
 import CollectionSummary from '@/components/SummaryRow';
 import EmptyState from '@/components/EmptyState';
@@ -8,6 +8,8 @@ import { fetchMusic } from '@/data/api';
 import { Spacing } from '@/constants/theme';
 
 export default function HomeScreen() {
+    const router = useRouter();
+
     const { width } = useWindowDimensions();
     
     const [status, setStatus] = useState<'loading' | 'error' | 'ready'>('loading');
@@ -158,9 +160,13 @@ export default function HomeScreen() {
                     refreshing={refreshing}
                     onRefresh={handleRefresh}
                     renderItem={({ item }) => (
-                        <MusicCard 
-                            music={item} 
-                            style={{ width: cardWidth }} 
+                        <MusicCard
+                            music={item}
+                            style={{ width: cardWidth }}
+                            onPress={() =>
+                            router.push({ pathname: '/album/[id]', params: { id: String(item.id) } })
+                            }
+                            onLongPress={() => handleDeleteItem(item)}
                         />
                     )}
                 />

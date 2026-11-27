@@ -1,4 +1,5 @@
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { Music } from '@/types';
 import { useTheme } from '@/hooks/use-theme';
 import { Spacing, FontSize, Radius } from '@/constants/theme';
@@ -10,8 +11,11 @@ type MusicDetailsProps = {
 export default function MusicDetails({ music }: MusicDetailsProps) {
     const theme = useTheme();
 
+    const router = useRouter();
+
     return (
         <ScrollView 
+            style={{ backgroundColor: theme.background }}
             contentContainerStyle={[styles.container, { backgroundColor: theme.background }]}
         >
             <View style={[styles.centeredWrapper, { backgroundColor: theme.background }]}>
@@ -28,22 +32,33 @@ export default function MusicDetails({ music }: MusicDetailsProps) {
                     <Text style={[styles.title, { color: theme.text }]}>{music.title}</Text>
                     <Text style={[styles.artist, { color: theme.muted }]}>{music.artist}</Text>
 
-                    <View style={styles.badgeRow}>
-                        <Text style={[styles.formatBadge, { backgroundColor: theme.primary, color: theme.onPrimary }]}>
-                            {music.format.toUpperCase()}
-                        </Text>
-                        <Text style={[styles.year, { color: theme.muted }]}>Released: {music.releaseYear}</Text>
-                    </View>
-
-                    <View style={[styles.metaCard, { backgroundColor: theme.background, borderColor: theme.border }]}>
-                        <View style={styles.metaRow}>
-                            <Text style={[styles.metaLabel, { color: theme.muted }]}>Rating</Text>
-                            <Text style={[styles.metaValue, { color: theme.text }]} numberOfLines={1}>{music.rating} stars</Text>
+                    <View style={styles.statsRow}>
+                        <View style={[styles.statBox, { backgroundColor: theme.background, borderColor: theme.border }]}>
+                            <Text style={[styles.statLabel, { color: theme.muted }]}>Format</Text>
+                            <Text style={[styles.statValue, { color: theme.text }]} numberOfLines={1}>
+                                {music.format.toUpperCase()}
+                            </Text>
                         </View>
-                        <View style={[styles.separator, { backgroundColor: theme.border }]} />
-                        <View style={styles.metaRow}>
-                            <Text style={[styles.metaLabel, { color: theme.muted }]}>Condition</Text>
-                            <Text style={[styles.metaValue, { color: theme.text }]} numberOfLines={1}>{music.condition} / 10</Text>
+
+                        <View style={[styles.statBox, { backgroundColor: theme.background, borderColor: theme.border }]}>
+                            <Text style={[styles.statLabel, { color: theme.muted }]}>Year</Text>
+                            <Text style={[styles.statValue, { color: theme.text }]} numberOfLines={1}>
+                                {music.releaseYear}
+                            </Text>
+                        </View>
+
+                        <View style={[styles.statBox, { backgroundColor: theme.background, borderColor: theme.border }]}>
+                            <Text style={[styles.statLabel, { color: theme.muted }]}>Rating</Text>
+                            <Text style={[styles.statValue, { color: theme.text }]} numberOfLines={1}>
+                                {music.rating} ★
+                            </Text>
+                        </View>
+
+                        <View style={[styles.statBox, { backgroundColor: theme.background, borderColor: theme.border }]}>
+                            <Text style={[styles.statLabel, { color: theme.muted }]}>Cond.</Text>
+                            <Text style={[styles.statValue, { color: theme.text }]} numberOfLines={1}>
+                                {music.condition}/10
+                            </Text>
                         </View>
                     </View>
 
@@ -53,6 +68,18 @@ export default function MusicDetails({ music }: MusicDetailsProps) {
                             <Text style={[styles.notesText, { color: theme.muted }]}>{music.notes}</Text>
                         </View>
                     )}
+
+                    <Pressable
+                    onPress={() => router.replace('/')}
+                    style={({ pressed }) => [
+                        styles.backButton,
+                        { backgroundColor: theme.primary, opacity: pressed ? 0.75 : 1 },
+                    ]}
+                    >
+                    <Text style={[styles.backButtonText, { color: theme.onPrimary }]}>
+                        Back to the list
+                    </Text>
+                    </Pressable>
                 </View>
             </View>
         </ScrollView>
@@ -62,6 +89,7 @@ export default function MusicDetails({ music }: MusicDetailsProps) {
 const styles = StyleSheet.create({
     container: {
         flexGrow: 1,
+        paddingBottom: Spacing.xl,
     },
     centeredWrapper: {
         width: '100%',
@@ -96,47 +124,27 @@ const styles = StyleSheet.create({
         fontSize: FontSize.title,
         marginBottom: Spacing.md,
     },
-    badgeRow: {
+    statsRow: {
         flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        marginBottom: Spacing.lg,
+        gap: Spacing.xs,
+        marginBottom: Spacing.md,
     },
-    formatBadge: {
-        fontSize: FontSize.small,
-        fontWeight: 'bold',
-        paddingHorizontal: Spacing.sm,
-        paddingVertical: Spacing.xs / 2,
-        borderRadius: Radius.pill,
-        overflow: 'hidden',
-    },
-    year: {
-        fontSize: FontSize.small,
-    },
-    metaCard: {
+    statBox: {
+        flex: 1,
+        paddingVertical: Spacing.sm,
+        paddingHorizontal: Spacing.xs,
         borderRadius: Radius.sm,
         borderWidth: 1,
-        padding: Spacing.md,
-        marginBottom: Spacing.md,
-        gap: Spacing.md,
-    },
-    metaRow: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
         alignItems: 'center',
+        justifyContent: 'center',
+        gap: Spacing.xs / 2,
     },
-    metaLabel: {
-        fontSize: FontSize.body,
+    statLabel: {
+        fontSize: FontSize.small,
     },
-    metaValue: {
-        fontSize: FontSize.body,
+    statValue: {
+        fontSize: FontSize.small,
         fontWeight: 'bold',
-        flexShrink: 1,
-        textAlign: 'right',
-    },
-    separator: {
-        height: 1,
-        width: '100%',
     },
     notesContainer: {
         borderRadius: Radius.sm,
@@ -151,5 +159,16 @@ const styles = StyleSheet.create({
     notesText: {
         fontSize: FontSize.body,
         lineHeight: 22,
+    },
+    backButton: {
+        marginTop: Spacing.md,
+        paddingVertical: Spacing.sm,
+        paddingHorizontal: Spacing.md,
+        borderRadius: Radius.md,
+        alignItems: 'center',
+    },
+    backButtonText: {
+        fontSize: FontSize.body,
+        fontWeight: 'bold',
     },
 });

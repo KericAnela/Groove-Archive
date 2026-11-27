@@ -6,22 +6,26 @@ import { Spacing, FontSize, Radius } from '@/constants/theme';
 type MusicCardProps = {
     music: Music;
     style?: StyleProp<ViewStyle>;
+    onPress?: () => void;
     onLongPress?: () => void;
 };
 
-export default function MusicCard({ music, style, onLongPress }: MusicCardProps) {
+export default function MusicCard({ music, style, onPress, onLongPress }: MusicCardProps) {
     const theme = useTheme();
 
     return (
         <Pressable
-            onPress={() => console.log('Open', music.title)}
+            onPress={onPress}
+            onLongPress={onLongPress}
+            accessibilityRole="button"
+            accessibilityLabel={`${music.title} by ${music.artist}`}
+            accessibilityHint="Opens the music details. Long press to delete."
             style={({ pressed }) => [
                 styles.card,
                 { backgroundColor: theme.card, borderColor: theme.border },
                 pressed && styles.pressed,
                 style,
             ]}
-            onLongPress={onLongPress}
         >
             <View style={styles.imageContainer}>
                 {music.image ? (

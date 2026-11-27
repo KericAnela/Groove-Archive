@@ -1,6 +1,7 @@
 export type Format = 'Vinyl' | 'Cassette' | 'CD';
 
 export type Music = {
+    id: number;
     title: string;
     artist: string;
     releaseYear: string;

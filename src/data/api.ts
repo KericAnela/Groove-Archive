@@ -10,3 +10,13 @@ export async function fetchMusic(options: { fail?: boolean } = {}) {
 
     return musicList;
 }
+
+export function getAlbumById(id: string | string[] | undefined) {
+  const rawId = Array.isArray(id) ? id[0] : id;
+  if (!rawId) return undefined;
+
+  const numericId = Number(rawId);
+  if (Number.isNaN(numericId)) return undefined;
+
+  return musicList.find((item) => Number(item.id) === numericId);
+}

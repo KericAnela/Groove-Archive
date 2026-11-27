@@ -2,6 +2,7 @@ import type { Music } from '@/types';
 
 export const musicList: Music[] = [
     {
+        id: 1,
         title: 'Boonoonoonoos',
         artist: 'Boney M',
         releaseYear: '1981',
@@ -12,6 +13,7 @@ export const musicList: Music[] = [
     },
 
     {
+        id: 2,
         title: 'Pony',
         artist: 'Orville Peck',
         releaseYear: '2019',
@@ -22,6 +24,7 @@ export const musicList: Music[] = [
     },
 
     {
+        id: 3,
         title: "Spiceworld",
         artist: "Spice Girls",
         releaseYear: "1997",
@@ -32,6 +35,7 @@ export const musicList: Music[] = [
     },
 
     {
+        id: 4,
         title: "Visions",
         artist: "Grimes",
         releaseYear: "2012",
@@ -42,6 +46,7 @@ export const musicList: Music[] = [
     },
 
     {
+        id: 5,
         title: "Radio-Activity",
         artist: "Kraftwerk",
         releaseYear: "1975",
