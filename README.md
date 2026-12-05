@@ -32,3 +32,16 @@ Groove Archive is a personal cataloging app for organization, rating, and tracki
 
 ![Home tab](docs/home-dark.png)
 ![Stats tab](docs/tab-stats.png)
+
+## Form fields
+
+| Field | Input | Keyboard | Rule |
+| :--- | :--- | :--- | :--- |
+| `title` | text | default | Required; non-empty trimmed string, maximum 120 characters. |
+| `artist` | text | default | Required; non-empty trimmed string, maximum 120 characters. |
+| `releaseYear` | text | numeric | Optional; if entered, 4-digit year string. |
+| `format` | choice | none | Required; must be one of `Vinyl`, `Cassette`, or `CD`. |
+| `rating` | number | numeric | Required; integer or number from `1` to `5`. |
+| `condition` | choice | none | Required; numeric grade selected from a fixed scale. |
+| `image` | text | default | Optional; valid image URI/path or `null` when no image is selected. |
+| `notes` | text | default | Optional; string up to 500 characters. |

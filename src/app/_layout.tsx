@@ -36,6 +36,13 @@ export default function RootLayout() {
             title: 'New Album',
           }}
         />
+        <Stack.Screen
+          name="edit-music/[id]"
+          options={{
+            presentation: 'modal',
+            title: 'Edit Music',
+          }}
+        />
         <Stack.Screen name="about" options={{ title: 'About' }} />
         <Stack.Screen name="+not-found" options={{ title: 'Not Found' }} />
       </Stack>
