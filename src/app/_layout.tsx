@@ -2,6 +2,8 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useHeaderOptions } from '@/hooks/use-header-options';
 import { useTheme } from '@/hooks/use-theme';
+import { useEffect } from 'react';
+import { useMusicStore } from '../store/MusicStore';
 
 export const unstable_settings = {
   initialRouteName: '(tabs)',

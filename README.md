@@ -45,3 +45,19 @@ Groove Archive is a personal cataloging app for organization, rating, and tracki
 | `condition` | choice | none | Required; numeric grade selected from a fixed scale. |
 | `image` | text | default | Optional; valid image URI/path or `null` when no image is selected. |
 | `notes` | text | default | Optional; string up to 500 characters. |
+
+## States
+
+| State | What it is | Screens that need it | Local or Global |
+| :--- | :--- | :--- | :--- |
+| `item` | Selected Music album record initialized by ID | MusicDetailsScreen | Local |
+| `status` | Load lifecycle state for the archive list | HomeScreen | Local |
+| `musicItems` | List of music items displayed in the home archive | HomeScreen | Local |
+| `refreshing` | Pull-to-refresh indicator boolean | HomeScreen | Local |
+| `attempt` | Trigger for reloading list data | HomeScreen | Local |
+| `selectedCategory` | Active category filter value (default is 'All') | HomeScreen | Local |
+| `sortBy` | Active sort mode ('default' | 'newest' | 'longest') | HomeScreen | Local |
+| `values` | Single form state object for all input fields | MusicForm | Local |
+| `hasSubmitted` | Boolean tracking whether Save was pressed to show validation errors | MusicForm | Local |
+| `showNotes` | Switch state controlling whether the optional notes field is visible | MusicForm | Local |
+| `saving` | Boolean disabling Save and showing loading state during save | MusicForm | Local |
