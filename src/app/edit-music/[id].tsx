@@ -1,10 +1,11 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 import { MusicForm, musicToFormValues } from '@/components/MusicForm';
 import { FontSize, Spacing } from '@/constants/theme';
-import { getAlbumById, updateMusic, type NewMusicInput } from '@/data/api';
+import type { NewMusicInput } from '@/data/api';
+import { useMusic, useMusicStore } from '@/store/MusicStore';
 import { useTheme } from '@/hooks/use-theme';
 
 export default function EditMusicScreen() {
@@ -12,7 +13,17 @@ export default function EditMusicScreen() {
   const router = useRouter();
   const theme = useTheme();
 
-  const item = getAlbumById(id);
+  const { item, status } = useMusic(id);
+  const updateMusic = useMusicStore((state) => state.updateMusic);
+
+  if (status !== 'ready') {
+    return (
+      <View style={[styles.centered, { backgroundColor: theme.background }]}>
+        <Stack.Screen options={{ title: 'Edit Music', presentation: 'modal' }} />
+        <ActivityIndicator size="large" color={theme.primary} />
+      </View>
+    );
+  }
 
   if (!item) {
     return (
@@ -28,9 +39,10 @@ export default function EditMusicScreen() {
     );
   }
 
+  const currentItem = item;
+
   async function handleUpdateSubmit(payload: NewMusicInput) {
-    if (!item) return;
-    await updateMusic(item.id, payload);
+    await updateMusic(currentItem.id, payload);
     router.back();
   }
 
@@ -38,8 +50,8 @@ export default function EditMusicScreen() {
     <View style={[styles.screen, { backgroundColor: theme.background }]}>
       <Stack.Screen options={{ title: 'Edit Music', presentation: 'modal' }} />
       <MusicForm
-        key={String(item.id)}
-        initialValues={musicToFormValues(item)}
+        key={String(currentItem.id)}
+        initialValues={musicToFormValues(currentItem)}
         submitLabel="Save Changes"
         onSubmit={handleUpdateSubmit}
         onCancel={() => router.back()}

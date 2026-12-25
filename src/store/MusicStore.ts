@@ -73,10 +73,16 @@ export const useMusicStore = create<MusicStoreState>()((set, get) => ({
   },
 }));
 
-export function useMusic(id: string | string[] | number | undefined): Music | undefined {
+export function useMusic(id: string | string[] | number | undefined): {
+  item: Music | undefined;
+  status: LoadStatus;
+} {
   const rawId = Array.isArray(id) ? id[0] : id;
-  return useMusicStore((state) => {
+  const status = useMusicStore((state) => state.status);
+  const item = useMusicStore((state) => {
     if (rawId === undefined || rawId === '') return undefined;
-    return state.items.find((item) => String(item.id) === String(rawId));
+    return state.items.find((entry) => String(entry.id) === String(rawId));
   });
+
+  return { item, status };
 }

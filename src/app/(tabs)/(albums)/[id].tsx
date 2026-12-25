@@ -1,24 +1,24 @@
-import { useCallback, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { Link, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { Link, Stack, useLocalSearchParams } from 'expo-router';
 import EmptyState from '@/components/EmptyState';
 import MusicDetails from '@/components/MusicDetails';
 import { FontSize, Spacing } from '@/constants/theme';
-import { getAlbumById } from '@/data/api';
+import { useMusic } from '@/store/MusicStore';
 import { useTheme } from '@/hooks/use-theme';
-import type { Music } from '@/types';
 
 export default function MusicDetailsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const theme = useTheme();
+  const { item, status } = useMusic(id);
 
-  const [item, setItem] = useState<Music | undefined>(() => getAlbumById(id));
-
-  useFocusEffect(
-    useCallback(() => {
-      setItem(getAlbumById(id));
-    }, [id])
-  );
+  if (status !== 'ready') {
+    return (
+      <View style={[styles.container, styles.centered, { backgroundColor: theme.background }]}>
+        <Stack.Screen options={{ title: 'Loading...' }} />
+        <ActivityIndicator size="large" color={theme.primary} />
+      </View>
+    );
+  }
 
   if (!item) {
     return (
@@ -58,6 +58,7 @@ const styles = StyleSheet.create({
   },
   centered: {
     justifyContent: 'center',
+    alignItems: 'center',
     padding: Spacing.xl,
   },
   editLink: {
