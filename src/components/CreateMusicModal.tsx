@@ -4,8 +4,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { EMPTY_MUSIC_FORM, MusicForm } from '@/components/MusicForm';
 import { FontSize, Spacing } from '@/constants/theme';
-import { saveMusic, type NewMusicInput } from '@/data/api';
 import { useTheme } from '@/hooks/use-theme';
+import { useMusicStore } from '@/store/MusicStore';
+import type { Music } from '@/types';
 
 type CreateMusicModalProps = {
   visible: boolean;
@@ -14,9 +15,10 @@ type CreateMusicModalProps = {
 
 export function CreateMusicModal({ visible, onClose }: CreateMusicModalProps) {
   const theme = useTheme();
+  const addMusic = useMusicStore((state) => state.addMusic);
 
-  async function handleCreateSubmit(payload: NewMusicInput) {
-    await saveMusic(payload);
+  function handleCreateSubmit(payload: Omit<Music, 'id'>) {
+    addMusic(payload);
     onClose();
   }
 

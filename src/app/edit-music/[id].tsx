@@ -4,19 +4,19 @@ import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 
 import { MusicForm, musicToFormValues } from '@/components/MusicForm';
 import { FontSize, Spacing } from '@/constants/theme';
-import type { NewMusicInput } from '@/data/api';
-import { useMusic, useMusicStore } from '@/store/MusicStore';
+import type { Music } from '@/types';
 import { useTheme } from '@/hooks/use-theme';
+import { useMusic, useMusicStore } from '@/store/MusicStore';
 
 export default function EditMusicScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const theme = useTheme();
 
-  const { item, status } = useMusic(id);
+  const { item, hydrated } = useMusic(id);
   const updateMusic = useMusicStore((state) => state.updateMusic);
 
-  if (status !== 'ready') {
+  if (!hydrated) {
     return (
       <View style={[styles.centered, { backgroundColor: theme.background }]}>
         <Stack.Screen options={{ title: 'Edit Music', presentation: 'modal' }} />
@@ -33,7 +33,7 @@ export default function EditMusicScreen() {
           Item not found
         </Text>
         <Text style={[styles.notFoundBody, { color: theme.muted }]}>
-          No music release matches ID "{id ?? ''}".
+          No music release matches ID &quot;{id ?? ''}&quot;.
         </Text>
       </View>
     );
@@ -41,8 +41,8 @@ export default function EditMusicScreen() {
 
   const currentItem = item;
 
-  async function handleUpdateSubmit(payload: NewMusicInput) {
-    await updateMusic(currentItem.id, payload);
+  function handleUpdateSubmit(payload: Omit<Music, 'id'>) {
+    updateMusic(currentItem.id, payload);
     router.back();
   }
 

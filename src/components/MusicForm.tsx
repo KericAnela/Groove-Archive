@@ -15,7 +15,6 @@ import {
 import { FilterChip } from '@/components/FilterChip';
 import { FormField, type TextInputInstance } from '@/components/FormField';
 import { FontSize, Radius, Spacing } from '@/constants/theme';
-import type { NewMusicInput } from '@/data/api';
 import { useTheme } from '@/hooks/use-theme';
 import type { Format, Music } from '@/types';
 import { validate } from '@/utils/validate';
@@ -62,7 +61,7 @@ function parseDecimal(raw: string): number {
 function formValuesToMusicInput(
   values: MusicFormValues,
   includeNotes: boolean
-): NewMusicInput {
+): Omit<Music, 'id'> {
   const trimmedImage = values.image.trim();
   const trimmedNotes = includeNotes ? values.notes.trim() : '';
 
@@ -92,7 +91,7 @@ const CONDITION_OPTIONS = ['1', '2', '3', '4', '5'] as const;
 export type MusicFormProps = {
   initialValues: MusicFormValues;
   submitLabel: string;
-  onSubmit: (payload: NewMusicInput) => Promise<void> | void;
+  onSubmit: (payload: Omit<Music, 'id'>) => Promise<void> | void;
   onCancel?: () => void;
 };
 

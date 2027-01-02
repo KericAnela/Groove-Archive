@@ -1,88 +1,69 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
-import { createMusic, deleteMusic, fetchMusic, updateMusic } from '../data/api';
+import { createJSONStorage, persist } from 'zustand/middleware';
+import { musicList } from '../data/music_list';
 import type { Music } from '../types';
-
-export type LoadStatus = 'idle' | 'loading' | 'error' | 'ready';
 
 export interface MusicStoreState {
   items: Music[];
-  status: LoadStatus;
-  error: string | null;
-  load: () => Promise<void>;
-  refresh: () => Promise<void>;
-  addMusic: (input: Omit<Music, 'id'>) => Promise<Music>;
-  updateMusic: (id: string | number, patch: Omit<Music, 'id'>) => Promise<Music>;
-  deleteMusic: (id: string | number) => Promise<void>;
+  hydrated: boolean;
+  addMusic: (input: Omit<Music, 'id'>) => Music;
+  updateMusic: (id: string | number, patch: Omit<Music, 'id'>) => Music;
+  deleteMusic: (id: string | number) => void;
 }
 
-export const useMusicStore = create<MusicStoreState>()((set, get) => ({
-  items: [],
-  status: 'idle',
-  error: null,
-  load: async () => {
-    if (get().status === 'loading') return;
-    console.log('[MusicStore] loading music archive...');
-    set({ status: 'loading', error: null });
-    try {
-      const data = await fetchMusic();
-      set({ items: data, status: 'ready' });
-    } catch (err) {
-      set({
-        status: 'error',
-        error: err instanceof Error ? err.message : 'Failed to load music items',
-      });
-    }
-  },
-  refresh: async () => {
-    try {
-      const data = await fetchMusic();
-      set({ items: data, status: 'ready', error: null });
-    } catch (err) {
-      set({
-        status: 'error',
-        error: err instanceof Error ? err.message : 'Failed to refresh music items',
-      });
-    }
-  },
-  addMusic: async (input) => {
-    const created = await createMusic(input);
-    set((state) => ({
-      items: [created, ...state.items],
-      status: 'ready',
-      error: null,
-    }));
-    return created;
-  },
-  updateMusic: async (id, patch) => {
-    const updated = await updateMusic(id, patch);
-    if (!updated) {
-      throw new Error(`Music item ${id} not found`);
-    }
-    set((state) => ({
-      items: state.items.map((item) => (String(item.id) === String(id) ? updated : item)),
-      error: null,
-    }));
-    return updated;
-  },
-  deleteMusic: async (id) => {
-    await deleteMusic(id);
-    set((state) => ({
-      items: state.items.filter((item) => String(item.id) !== String(id)),
-      error: null,
-    }));
-  },
-}));
+export const useMusicStore = create<MusicStoreState>()(
+  persist(
+    (set) => ({
+      items: musicList,
+      hydrated: false,
+      addMusic: (input) => {
+        const created: Music = {
+          ...input,
+          id: Number(Date.now()),
+        };
+        set((state) => ({
+          items: [created, ...state.items],
+        }));
+        return created;
+      },
+      updateMusic: (id, patch) => {
+        const updated: Music = {
+          ...patch,
+          id: Number(id),
+        };
+        set((state) => ({
+          items: state.items.map((item) => (String(item.id) === String(id) ? updated : item)),
+        }));
+        return updated;
+      },
+      deleteMusic: (id) => {
+        set((state) => ({
+          items: state.items.filter((item) => String(item.id) !== String(id)),
+        }));
+      },
+    }),
+    {
+      name: 'music-archive-storage',
+      storage: createJSONStorage(() => AsyncStorage),
+      partialize: (state) => ({ items: state.items }),
+      onRehydrateStorage: () => () => {
+        useMusicStore.setState({ hydrated: true });
+      },
+    },
+  ),
+);
 
 export function useMusic(id: string | string[] | number | undefined): {
   item: Music | undefined;
-  status: LoadStatus;
+  hydrated: boolean;
 } {
   const rawId = Array.isArray(id) ? id[0] : id;
-  const status = useMusicStore((state) => state.status);
+  const hydrated = useMusicStore((state) => state.hydrated);
   const item = useMusicStore((state) => {
     if (rawId === undefined || rawId === '') return undefined;
     return state.items.find((entry) => String(entry.id) === String(rawId));
   });
 
-  return { item, status };
+  return { item, hydrated };
 }

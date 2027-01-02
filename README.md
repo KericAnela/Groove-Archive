@@ -61,3 +61,20 @@ Groove Archive is a personal cataloging app for organization, rating, and tracki
 | `hasSubmitted` | Boolean tracking whether Save was pressed to show validation errors | MusicForm | Local |
 | `showNotes` | Switch state controlling whether the optional notes field is visible | MusicForm | Local |
 | `saving` | Boolean disabling Save and showing loading state during save | MusicForm | Local |
+
+## Saved on the device
+
+**Saved:**
+* `musicItems` — Music archive items created, edited, or deleted by the user.
+
+**Not saved:**
+* `item` — Derived from the selected ID and `musicItems` for one screen (`MusicDetailsScreen`).
+* `status` — Transient load state, replaced by local device storage and `hydrated`.
+* `refreshing` — Transient pull-to-refresh UI state only for `HomeScreen`.
+* `attempt` — Transient reload trigger for remote fetching, no longer needed.
+* `selectedCategory` — Transient filter choice only for `HomeScreen`.
+* `sortBy` — Transient sort choice only for `HomeScreen`.
+* `values` — Unsubmitted form inputs only for `MusicForm`.
+* `hasSubmitted` — Transient form validation flag only for `MusicForm`.
+* `showNotes` — Transient UI toggle only for `MusicForm`.
+* `saving` — Transient button loading flag only for `MusicForm`.
